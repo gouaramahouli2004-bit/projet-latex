@@ -1,0 +1,656 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,tikz}
+\usepackage[margin=2cm]{geometry}
+\newenvironment{bloc}[2]{\par\medskip\hrule\smallskip\noindent\textbf{#1 #2}\par\noindent}{\par\smallskip\hrule\medskip}
+\newenvironment{preuve}{\par\noindent\textbf{\textit{Preuve}}\quad}{\par\medskip}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\tend}{\xrightarrow[n\to+\infty]{}}
+\setcounter{section}{9}
+\renewcommand{\contentsname}{Table des matières}
+\renewcommand{\figurename}{Figure}
+
+
+\begin{document}
+PRESENTE PAR:
+\begin{enumerate}
+	\item GOUARA MAHOULI
+	\item BANZIRA
+\end{enumerate}	
+\newpage
+\section{Suites de nombres réels}
+On dit qu'une grandeur est la limite d'une autre grandeur, quand la seconde peut s'approcher de la première plus près que d'une grandeur donnée, si petite qu'on puisse la supposer D'Alembert.
+
+\subsection{Pour bien aborder ce chapitre}
+Nous allons définir dans ce chapitre et le suivant une des notions les plus fondamentales en analyse, celle de {limite}. Si on se pose les questions suivantes :
+\begin{itemize}
+\item Qu'est ce qu'une dérivée ?
+\item Qu'est ce qu'une intégrale ?
+\item Qu'est ce qu'une somme infinie ?
+\end{itemize}
+La réponse est la même : une limite.
+
+Bien que les mathématiciens utilisent ces différents objets depuis la renaissance, ce n'est que vers la fin du 18$^{e}$ siècle et le début du 19$^{e}$ siècle que la notion de limite, grâce à D'Alembert (voir 51 page 765) et à Cauchy (voir 11 page 199), commence à être formalisée. Le cours d'analyse de Cauchy, alors qu'il professait à l'École Polytechnique, allait d'ailleurs devenir une référence pour tout travail en analyse au 19$^{e}$ siècle. Malgré la grande rigueur de son contenu, il subsistait des lacunes, comme une preuve, fausse, que la limite d'une série de fonctions continues est continue. C'est le mathématicien allemand Karl Weierstrass vers 1860 (voir 24 page 362) et ses élèves qui formalisèrent définitivement la notion de limite et parachevèrent l'\oe uvre de Cauchy. La forme actuelle de la définition d'une limite est exactement celle donnée par Weierstrass.
+
+Il vous faudra prendre le temps dans ce chapitre de bien comprendre les nouvelles notions, de faire et refaire les démonstrations. Il fallut plusieurs siècles pour que les mathématiciens formalisent ces concepts correctement. Il est alors naturel que cela vous demande un travail approfondi. Vous êtes en train de préparer les fondations sur lesquelles seront construites toute votre connaissance en analyse.
+
+\subsection{Définitions}
+\subsubsection{Vocabulaire}
+{\huge Définition 10.1}{\huge Suite réelle}\\
+Une {suite réelle} est une application $u:\N\to\R$. On note cette application sous forme indicielle $(u_n)_{n\in\N}$ ou encore $(u_n)$. L'ensemble des suites réelles est noté $\mathcal{S}(\R)$.
+{Remarque 10.1}
+\begin{itemize}
+\item On appellera aussi suite réelle une application $u$ définie à partir d'un certain $n_0\in\N$, $u:\{n\in\N\mid n\geqslant n_0\}\to\R$. On la note : $(u_n)_{n\geqslant n_0}$.
+\item Attention aux notations : la notation $(u_n)$ désigne une suite, alors que $u_n$ désigne le \emph{terme} de rang $n$ de la suite $(u_n)$.
+\end{itemize}
+On adoptera une des visualisations suivantes pour une suite :
+\begin{center}
+\begin{tikzpicture}[scale=.6]
+\draw[->] (0,0)--(5,0) node[below]{$\N$}; \draw[->] (0,0)--(0,2) node[left]{$\R$};
+\foreach \x/\y in {0/.5,1/.9,2/1.5,3/1,4/.25} \fill (\x,\y) circle(2pt);
+\draw[->] (6,0)--(10,0) node[right]{$\R$};
+\foreach \x/\l in {6.2/1,6.8/3,7.1/4,7.6/2,8/0} \fill (\x,0) circle(2pt) node[above]{\tiny$u_\l$};
+\end{tikzpicture}\\
+{Figure} 10.1 -- Représentations d'une suite réelle
+\end{center}
+
+\subsubsection{Opérations sur les suites}
+\begin{bloc}{Définition 10.2}{Opérations sur les suites}
+On définit les lois suivantes sur l'ensemble des suites $\mathcal{S}(\R)$. Soient $(u_n),(v_n)\in\mathcal{S}(\R)$ et $\lambda\in\R$,
+\begin{itemize}
+\item {Addition} : $(u_n)+(v_n)=(u_n+v_n)$
+\item {Multiplication par un scalaire} : $\lambda(u_n)=(\lambda\,u_n)$
+\item {Multiplication de deux suites} : $(u_n)\times(v_n)=(u_n.v_n)$
+\end{itemize}
+\end{bloc}
+{Remarque 10.2}
+\begin{itemize}
+\item $\mathcal{S}(\R)$ muni de l'addition et de la multiplication précédemment définies a une structure d'anneau commutatif (que l'on verra plus tard). Élément neutre de l'addition : la suite nulle. Élément neutre de la multiplication : la suite constante égale à 1.
+\item $\mathcal{S}(\R)$ muni de l'addition et de la multiplication par un scalaire précédemment définies a une structure d'espace vectoriel que l'on verra plus tard.
+\end{itemize}
+
+\begin{bloc}{Définition 10.3}{Suite majorée, minorée, bornée}
+On dit qu'une suite réelle $(u_n)$ est :
+\begin{itemize}
+\item \emph{majorée} lorsque le sous-ensemble $\{u_n\mid n\in\N\}$ est majoré dans $\R$, c'est à dire lorsque :
+\[\exists M\in\R:\quad\forall n\in\N,\quad u_n\leqslant M\]
+\item \emph{minorée} lorsque le sous-ensemble $\{u_n\mid n\in\N\}$ est minoré dans $\R$, c'est à dire lorsque :
+\[\exists m\in\R:\quad\forall n\in\N,\quad u_n\geqslant m\]
+\item \emph{bornée} si et seulement si elle est à la fois majorée et minorée.
+\end{itemize}
+\end{bloc}
+\begin{bloc}{Proposition 10.1}{}
+Une suite $(u_n)\in\mathcal{S}(\R)$ est bornée si et seulement si la suite $(|u_n|)$ est majorée :
+\[\exists M\in\R,\quad\forall n\in\N,\quad|u_n|\leqslant M\]
+\end{bloc}
+\begin{preuve}
+\fbox{$\Rightarrow$} Supposons que la suite $(u_n)$ est bornée. Alors il existe $m,M\in\R$ tels que $\forall n\in\N$, $m\leqslant u_n\leqslant M$. En notant $K=\max(|m|,|M|)$, on a pour tout $n\in\N$, $|u_n|\leqslant K$. La suite $|u_n|$ est majorée par le réel $K$.\\
+\fbox{$\Leftarrow$} Si la suite $(|u_n|)$ est majorée, il existe $M\in\R$ tel que $\forall n\in\N$, $|u_n|\leqslant M$ et donc $\forall n\in\N$, $-M\leqslant u_n\leqslant M$ ce qui prouve que la suite $(u_n)$ est bornée.
+\end{preuve}
+\begin{bloc}{Définition 10.4}{Suite croissante, décroissante, monotone}
+On dit qu'une suite réelle $(u_n)$ est
+\begin{itemize}
+\item \emph{croissante} si et seulement si : $\forall n\in\N,\ u_n\leqslant u_{n+1}$
+\item {décroissante} si et seulement si : $\forall n\in\N,\ u_{n+1}\leqslant u_n$
+\item {monotone} si et seulement si elle est croissante ou décroissante.
+\end{itemize}
+On dit que $(u_n)$ est {strictement croissante}, {strictement décroissante} ou {strictement monotone} si et seulement si l'inégalité correspondante est stricte.
+\end{bloc}
+\begin{bloc}{Définition 10.5}{Suite constante}
+Une suite $(u_n)\in\mathcal{S}(\R)$ est dite \emph{constante} lorsqu'il existe un réel $\alpha\in\R$ tel que $\forall n\in\N$, $u_n=\alpha$.
+\end{bloc}
+\begin{bloc}{Définition 10.6}{À partir d'un certain rang}
+On dit qu'\emph{une propriété $P(n)$ est vérifiée à partir d'un certain rang} $N\in\N$ si et seulement s'il existe un entier $N\in\N$ tel que $\forall n\geqslant N$, la propriété $P(n)$ est vraie.
+\end{bloc}
+
+\subsection{Convergence d'une suite}
+\subsubsection{Suites convergentes, divergentes}
+\begin{bloc}{Définition 10.7}{$\heartsuit\heartsuit\heartsuit$ Limite, suite convergente, suite divergente}
+On dit qu'une suite réelle $(u_n)$ \emph{converge} vers un réel $l\in\R$ si et seulement si
+\[\boxed{\forall\varepsilon>0,\quad\exists N\in\N:\quad\forall n\in\N,\quad n\geqslant N\Rightarrow|u_n-l|\leqslant\varepsilon}\]
+c'est-à dire, pour tout epsilon strictement positif, il existe un entier N \fbox{qui dépend de epsilon} tel que pour tout $n$ plus grand que $N$, $u_n$ est à une distance plus petite que $\varepsilon$ de $l$. On dit alors que $l$ est la \emph{limite} de la suite $(u_n)$ et on note $u_n\tend l$ ou encore $\lim\limits_{n\to+\infty}=l$.
+\begin{itemize}
+\item S'il existe un tel $l$, on dit que la suite $(u_n)$ est \emph{convergente}.
+\item S'il n'existe pas de réel $l$ vérifiant cette propriété, on dit que la suite $(u_n)$ est \emph{divergente}.
+\end{itemize}
+\end{bloc}
+\textit{Remarque 10.3}\quad Pour comprendre cette définition, étudiez le premier dessin de la figure ci-dessous. Imaginez qu'une clé à molette est centrée sur l'axe $(Oy)$ en $l$. Vous pouvez choisir l'ouverture $2\varepsilon$ à votre guise aussi petite que vous le souhaitez. Chaque ouverture détermine une bande $[l-\varepsilon,l+\varepsilon]$. Si la suite converge vers $l$, on peut trouver un rang $N$ à partir duquel tous les termes de la suite sont dans la bande $[l-\varepsilon,l+\varepsilon]$. Une autre façon de comprendre cette définition consiste à interpréter $n$ comme un temps. À l'instant $n$, on allume un point sur l'axe $(Ox)$ d'abscisse $u_n$. Pour tout $\varepsilon>0$, à partir de l'instant $N$, tous les points allumés seront dans l'intervalle $[l-\varepsilon,l+\varepsilon]$.
+\begin{center}
+\begin{tikzpicture}[scale=.7]
+\draw[->] (0,0)--(5.5,0) node[below]{$\N$}; \draw[->] (0,0)--(0,2.2) node[left]{$\R$};
+\draw[dashed,blue] (0,1)--(5,1) node[pos=0,left]{$l$};
+\draw[dashed,red] (0,1.3)--(5,1.3) node[pos=0,left]{$l+\varepsilon$};
+\draw[dashed,red] (0,.7)--(5,.7) node[pos=0,left]{$l-\varepsilon$};
+\foreach \x/\y in {0/.4,1/1.6,2/.65,3/.75,4/1.15,5/1} \fill (\x,\y) circle(2pt);
+\draw[->] (6,0)--(11,0) node[below]{$\R$};
+\foreach \x/\l in {6.2/0,6.7/2,7.3/4,7.7/3,9.4/1} \fill (\x,0) circle(2pt) node[above]{\scriptsize$u_\l$};
+\draw[<->,red] (6.7,-.5)--(7.9,-.5) node[midway,below]{$2\varepsilon$};
+\end{tikzpicture}
+\end{center}
+\textit{Multimédia : un pied à coulisse où l'on choisit $\varepsilon$ avec le rang $N$ à partir duquel tous les termes sont dans la bande $[l-\varepsilon,l+\varepsilon]$}
+
+\begin{bloc}{Plan 10.1 :}{Pour montrer que $u_n\tend l$}
+On utilise le plan
+\begin{enumerate}
+\item Soit $\varepsilon>0$.
+\item On cherche à partir de quelle valeur $N$, on a $|u_N-l|\leqslant\varepsilon$ en sorte de vérifier le point 3. Cela se ramène la pluspart du temps à la résolution d'inéquations. C'est souvent la partie la plus difficile de la preuve.
+\item Posons $N=\dots$
+\item Vérifions : soit $n\geqslant N$, on a bien $|u_n-l|\leqslant\varepsilon$.
+\item Donc $u_n\tend l$.
+\end{enumerate}
+\end{bloc}
+\textit{Exemple 10.1}\quad Montrons que la suite $(1/n)_{n\in\N^\star}$ converge vers 0 en utilisant le plan ci-dessus.
+\begin{enumerate}
+\item Soit $\varepsilon>0$.
+\item On cherche $N$ tel que $1/N\leqslant\varepsilon$. On obtient $N\geqslant1/\varepsilon$.
+\item On pose alors $N=E(1/\varepsilon)+1$.
+\item Vérifions. Soit $n\geqslant N$. On a $n\geqslant N\geqslant1/\varepsilon$ ce qui s'écrit aussi $1/n\leqslant\varepsilon$ ou encore $|1/n-0|\leqslant\varepsilon$.
+\item Donc $1/n\tend0$.
+\end{enumerate}
+
+\begin{bloc}{Proposition 10.2}{On peut utiliser une inégalité stricte dans la définition de convergence}
+Une suite $(u_n)$ converge vers une limite $l\in\R$ si et seulement si
+\[\forall\varepsilon>0,\ \exists N\in\N,\ \forall n\in\N,\ n\geqslant N\implies|u_n-l|<\varepsilon\]
+\end{bloc}
+\begin{preuve}
+$\Leftarrow$ est évidente puisqu'une inégalité stricte est à fortiori large.\\
+$\Rightarrow$ soit $\varepsilon>0$. Posons $\varepsilon'=\varepsilon/2>0$. Puisque $u_n\tend l$, il existe un rang $N\in\N$ à partir duquel $|u_n-l|\leqslant\varepsilon'$ et à partir de ce rang, on a $|u_n-l|\leqslant\varepsilon'<\varepsilon$.
+\end{preuve}
+\textit{Remarque 10.4}\quad Nous allons voir cette année plusieurs définitions d'analyse faisant intervenir des inégalités. Par défaut, nous utiliserons des inégalités larges. On peut souvent remplacer dans les définitions ces inégalités larges par inégalités strictes au besoin en utilisant l'idée de la démonstration précédente.
+
+\begin{bloc}{Théorème 10.3}{$\heartsuit\heartsuit\heartsuit$ Unicité de la limite}
+La limite d'une suite réelle, si elle existe, est unique.
+\end{bloc}
+\begin{preuve}
+$\heartsuit$ Supposons que $(u_n)$ possède deux limites $l_1,l_2\in\R$ et montrons par l'absurde que $l_1=l_2$. Supposons $l_1\neq l_2$ et posons $\varepsilon=|l_1-l_2|/2>0$. Puisque $u_n\tend l_1$, il existe un rang $N_1\in\N$ à partir duquel $|u_n-l_1|<\varepsilon$ et puisque $u_n\tend l_2$, il existe un rang $N_2$ à partir duquel $|u_n-l_2|<\varepsilon$. Considérons l'entier $n=\max(N_1,N_2)$ supérieur à la fois à $N_1$ et $N_2$. On a $|u_n-l_1|<\varepsilon$ et $|u_n-l_2|<\varepsilon$ mais alors, en utilisant l'inégalité triangulaire,
+\[|l_1-l_2|=|(l_1-u_n)+(u_n-l_2)|\leqslant|u_n-l_1|+|u_n-l_2|<2\varepsilon=|l_1-l_2|\]
+ce qui est absurde.
+\end{preuve}
+\begin{bloc}{Théorème 10.4}{La valeur absolue d'une suite convergente est convergente}
+Soit $(u_n)$ une suite convergeant vers $l\in\R$. Alors \fbox{$|u_n|\tend|l|$}
+\end{bloc}
+\begin{preuve}
+Soit $\varepsilon>0$, puisque $u_n\tend l$, il existe un rang $N\in\N$ à partir duquel $|u_n-l|\leqslant\varepsilon$. Alors pour $n\geqslant N$, en vertu de la minoration de l'inégalité triangulaire voir ?? page 337, $\big||u_n|-|l|\big|\leqslant|u_n-l|\leqslant\varepsilon$.
+\end{preuve}
+\begin{bloc}{Théorème 10.5}{$\heartsuit$ Une suite convergente est bornée}
+Toute suite convergente est bornée.
+\end{bloc}
+\begin{preuve}
+$\heartsuit\heartsuit\heartsuit$ Posons $\varepsilon=1$. Puisque $(u_n)$ converge, il existe $l\in\R$ et $N\in\N$ tel que $\forall n\geqslant N$, $|u_n-l|\leqslant\varepsilon$. Donc pour $n\geqslant N$, en vertu de la minoration de l'inégalité triangulaire, $|u_n|-|l|\leqslant|u_n-l|\leqslant1$ et donc $|u_n|\leqslant1+|l|$. Les premiers termes sont en nombre fini, donc on peut poser $M=\max(|u_0|,\dots,|u_{N-1}|,1+|l|)$. Alors, $\forall n\in\N$, $|u_n|\leqslant M$ ce qui montre que la suite est bornée.
+\end{preuve}
+On se sert souvent du résultat suivant pour transformer l'hypothèse sur une limite en inégalité à partir d'un certain rang.
+\begin{bloc}{Théorème 10.6}{$\heartsuit\heartsuit\heartsuit$ Transformation de limite en inégalités}
+Soit $(u_n)$ une suite et $k,k'\in\R$. On suppose que
+\begin{description}
+\item[(H1)] $u_n\tend l\in\R$
+\item[(H2)] $k<l<k'$.
+\end{description}
+Alors, il existe un rang $N\in\N$ tel que $\forall n\geqslant N$, $k\leqslant u_n\leqslant k'$.
+\end{bloc}
+\begin{preuve}
+$\heartsuit$ Posons $\varepsilon=\min(l-k,k'-l)>0$. Puisque $u_n\tend l$, il existe un rang $N$ à partir duquel $|u_n-l|\leqslant\varepsilon$. Alors, si $n\geqslant N$,
+\begin{itemize}
+\item $u_n-l\leqslant\varepsilon\leqslant k'-l$ d'où $u_n\leqslant k'$,
+\item $l-u_n\leqslant\varepsilon\leqslant l-k$ d'où $u_n\geqslant k$.
+\end{itemize}
+\end{preuve}
+
+\subsection{Opérations algébriques sur les limites}
+Les démonstrations de ce paragraphe sont très instructives pour comprendre ce qu'est une preuve d'analyse. Nous les avons rédigées en deux étapes. La première étape (qui se fait au brouillon) consiste à comprendre l'idée de l'approximation. La deuxième étape consiste à rédiger rigoureusement une preuve qui s'appuie sur le plan de démonstration correspondant aux définitions. Étudiez en particulier l'ordre dans lequel les différents objets sont introduits dans ces preuves.
+
+\begin{bloc}{Proposition 10.7}{}
+Soit $(u_n)$ une suite réelle et $l$ un réel. La suite $(u_n)$ converge vers $l$ si et seulement si la suite $(u_n-l)$ converge vers 0.
+\end{bloc}
+\begin{preuve}
+Il suffit d'écrire $|u_n-l|=|(u_n-l)-0|$ dans la définition.
+\end{preuve}
+Pour montrer qu'une suite converge vers une limite $l$, il suffit donc de majorer $|u_n-l|$ comme le montre le résultat suivant.
+\begin{bloc}{Proposition 10.8}{Théorème de majoration}
+Soit $(u_n)$ une suite réelle et $l\in\R$. On suppose qu'il existe une suite réelle $(\alpha_n)$ et un rang $N_1\in\N$ tel que
+(H1) $\forall n\geqslant N_1,\ |u_n-l|\leqslant\alpha_n$, \quad (H2) $\alpha_n\tend0$.\\
+alors $u_n\tend l$
+\end{bloc}
+\begin{preuve}
+Soit $\varepsilon>0$. Puisque $\alpha_n\tend0$, il existe un rang $N_2\in\N$ tel que $\forall n\geqslant N_2$, $|\alpha_n|\leqslant\varepsilon$. Posons $N=\max(N_1,N_2)$. Soit $n\geqslant N$. Puisque $n\geqslant N_1$ et $n\geqslant N_2$, $|u_n-l|\leqslant\alpha_n\leqslant\varepsilon$
+\end{preuve}
+\begin{bloc}{Théorème 10.9}{La somme de suites convergentes est convergente}
+Soient $(u_n)$ et $(v_n)$ deux suites. On suppose que (H1) $u_n\tend l$, (H2) $v_n\tend l'$. Alors $u_n+v_n\tend l+l'$.
+\end{bloc}
+\begin{preuve}
+$\heartsuit\heartsuit\heartsuit$ Nous devons majorer $|(u_n+v_n)-(l+l')|$ à partir d'un certain rang. Notre hypothèse permet de majorer les quantités $|u_n-l|$ et $|v_n-l'|$ par un réel $\varepsilon'>0$ arbitraire à partir d'un certain rang. Faisons donc apparaître ces groupements avant d'utiliser l'inégalité triangulaire :
+\[|(u_n+v_n)-(l+l')|=|(u_n-l)+(v_n-l')|\leqslant|u_n-l|+|v_n-l'|\leqslant2\varepsilon'\]
+Il ne reste plus qu'à rédiger rigoureusement la preuve en suivant le plan de démonstration.
+
+Soit $\varepsilon>0$. Posons $\varepsilon'=\varepsilon/2>0$. Puisque $u_n\tend l$, il existe un rang $N_1\in\N$ à partir duquel $|u_n-l|\leqslant\varepsilon'$. De même, il existe un rang $N_2\in\N$ à partir duquel $|v_n-l'|\leqslant\varepsilon'$. Posons $N=\max(N_1,N_2)$. Soit $n\geqslant N$, comme $n\geqslant N_1$ et $n\geqslant N_2$,
+\[|(u_n+v_n)-(l+l')|\leqslant|(u_n-l)+(v_n-l')|\leqslant|u_n-l|+|v_n-l'|\leqslant2\varepsilon'=\varepsilon\]
+\end{preuve}
+\begin{bloc}{Théorème 10.10}{$\heartsuit$ Combinaison linéaire de suites convergentes}
+Soient deux suites $(u_n)$ et $(v_n)$ convergentes : $u_n\tend l$ et $v_n\tend l'$. Alors pour tous réels $\alpha,\beta\in\R$,
+\[\alpha u_n+\beta v_n\tend\alpha l+\beta l'\]
+\end{bloc}
+\begin{preuve}
+Similaire à la preuve précédente et laissée en exercice. Utiliser $\varepsilon'=\varepsilon/(|\alpha|+|\beta|)$ lorsque $\alpha$ et $\beta$ ne sont pas tous les deux nuls.
+\end{preuve}
+\begin{bloc}{Théorème 10.11}{$\heartsuit$ Produit de suites convergentes}
+On considère deux suites $(u_n)$ et $(v_n)$ convergentes : (H1) $u_n\tend l\in\R$, (H2) $v_n\tend l'\in\R$. Alors $u_nv_n\tend ll'$.
+\end{bloc}
+\begin{preuve}
+$\heartsuit\heartsuit\heartsuit$ Nous devons estimer la quantité $|u_nv_n-ll'|$ et utiliser notre hypothèse, $|u_n-l|\leqslant\varepsilon'$ et $|v_n-l'|\leqslant\varepsilon'$. Faisons donc apparaître ces groupements à l'intérieur des valeurs absolues avant de majorer grâce à l'inégalité triangulaire :
+\[|u_nv_n-ll'|=|u_n(v_n-l')+l'(u_n-l)|\leqslant|u_n||v_n-l'|+|l'||u_n-l|\leqslant(|u_n|+|l'|)\varepsilon'\]
+Il reste $|u_n|$ qu'il nous faut majorer. Nous savons qu'une suite convergente est bornée, donc $|u_n|\leqslant M$ et alors $|u_nv_n-ll'|\leqslant(|l'|+M)\varepsilon'$. Reste à rédiger rigoureusement la preuve en suivant le plan de démonstration.
+
+Soit $\varepsilon>0$. Puisque la suite $(u_n)$ converge, elle est bornée. Il existe $M>0$ tel que $\forall n\in\N$, $|u_n|\leqslant M$. Posons $\varepsilon'=\varepsilon/(|l'|+M)>0$. Puisque $u_n\tend l$, il existe $N_1\in\N$ tel que $\forall n\geqslant N_1$, $|u_n-l|\leqslant\varepsilon'$. Puisque $v_n\tend l'$, il existe $N_2\in\N$ tel que $\forall n\geqslant N_2$, $|v_n-l'|\leqslant\varepsilon'$. Posons $N=\max(N_1,N_2)$. Soit $n\in\N$ tel que $n\geqslant N$, on a
+\[|u_nv_n-ll'|=|u_n(v_n-l')+l'(u_n-l)|\leqslant|u_n||v_n-l'|+|l'||u_n-l|\leqslant(M+|l'|)\varepsilon'=\varepsilon\]
+\end{preuve}
+\begin{bloc}{Proposition 10.12}{Inverse d'une suite convergente}
+Soit $(u_n)$ une suite et $l\in\R$. On suppose que (H1) $u_n\tend l\in\R$, (H2) $l\neq0$. Alors $\dfrac1{u_n}\tend\dfrac1l$.
+\end{bloc}
+\begin{preuve}
+$\heartsuit\heartsuit\heartsuit$ Nous devons estimer la quantité $|1/u_n-1/l|$ en utilisant l'hypothèse $|u_n-l|\leqslant\varepsilon'$. Écrivons
+\[\left|\frac1{u_n}-\frac1l\right|=\frac{|u_n-l|}{|l||u_n|}\leqslant\frac{\varepsilon'}{|l||u_n|}\]
+Il reste $|u_n|$ au dénominateur qu'il nous faut minorer. Comme $|u_n|\tend|l|$, et que $k=|l|/2<|l|$, d'après la proposition 10.6, à partir d'un certain rang, $|1/u_n-1/l|\leqslant2\varepsilon'/|l|^2$. Il nous reste à rédiger rigoureusement cette idée en suivant le plan :
+
+Soit $\varepsilon>0$. Posons $\varepsilon'=|l|^2\varepsilon/2$. Puisque $u_n\tend l$, il existe un rang $N_1$ à partir duquel $|u_n-l|\leqslant\varepsilon'$. Puisque d'après la proposition 10.4, $|u_n|\tend|l|$, en utilisant la proposition 10.6 avec $k=|l|/2<|l|$, il existe un rang $N_2\in\N$ tel que $\forall n\geqslant N_2$, $|u_n|\geqslant|l|/2$. Posons $N=\max(N_1,N_2)$. Soit $n\geqslant N$,
+\[\left|\frac1{u_n}-\frac1l\right|=\frac{|u_n-l|}{|l||u_n|}\leqslant\frac{\varepsilon'}{|l|^2/2}=\varepsilon\]
+\end{preuve}
+\begin{bloc}{Théorème 10.13}{Quotient de suites convergentes}
+On considère deux suites $(u_n)$ et $(v_n)$ et on fait les hypothèses suivantes. (H1) $u_n\tend l$, (H2) $v_n\tend l'$, (H3) $l'\neq0$. Alors $\dfrac{u_n}{v_n}\tend\dfrac{l}{l'}$.
+\end{bloc}
+\begin{preuve}
+Il suffit d'appliquer les théorèmes 10.12 puis 10.11.
+\end{preuve}
+\textit{Remarque 10.5}\quad Les théorèmes précédents s'appellent les \emph{théorèmes généraux} sur les suites.
+
+\subsubsection{Limites et relations d'ordre}
+Nous allons voir dans ce paragraphe les liens entre limites et inégalités. Ces résultats sont particuliers aux suites réelles et ne s'étendront pas aux suites complexes (il n'y a pas de relation d'ordre naturelle dans $\mathbb{C}$ !).
+\begin{bloc}{Proposition 10.14}{$\heartsuit\heartsuit\heartsuit$ Passage à la limite dans une inégalité}
+Soit $(u_n)$ une suite réelle et $k\in\R$. On suppose que : (H1) $u_n\tend l\in\R$, (H2) À partir d'un certain rang, $u_n\leqslant k$. Alors $l\leqslant k$.
+\end{bloc}
+\begin{preuve}
+Montrons le résultat par l'absurde. Supposons $l>k$ et posons $\varepsilon=l-k>0$. Puisque $u_n\tend l$, il existe un rang $N_1\in\N$ à partir duquel $|u_n-l|<\varepsilon$ (on peut utiliser une inégalité stricte dans la définition de la limite). D'après la deuxième hypothèse, il existe un rang $N_2\in\N$ à partir duquel $u_n\leqslant k$. Considérons l'entier $n=\max(N_1,N_2)$. On devrait avoir d'une part $l-u_n<l-k$ d'où $u_n>k$ et d'autre part $u_n\leqslant k$ ce qui est absurde.
+\end{preuve}
+\textit{Remarque 10.6}\quad Attention aux hypothèses de ce théorème important : on \emph{suppose} que la suite converge. En aucun cas un passage à la limite ne permet de justifier l'\emph{existence} d'une limite. On obtient évidemment le théorème correspondant en remplaçant l'inégalité $\leqslant$ par $\geqslant$.
+\begin{bloc}{Proposition 10.15}{$\heartsuit\heartsuit\heartsuit$ Passage à la limite dans les inégalités}
+Soient deux suites $(u_n)$ et $(v_n)$. On suppose que : (H1) $u_n\tend l$, (H2) $v_n\tend l'$, (H3) À partir d'un certain rang, $u_n\leqslant v_n$. Alors $l\leqslant l'$.
+\end{bloc}
+\begin{preuve}
+Il suffit d'utiliser le résultat précédent avec la suite $(w_n)=(u_n-v_n)$ et $k=0$.
+\end{preuve}
+\textit{Multimédia : Une suite cv vers $l$. On choisit une barre de hauteur $k<l$ et on obtient le rang à partir duquel $u_n\geqslant k$}
+\begin{bloc}{Théorème 10.16}{$\heartsuit\heartsuit\heartsuit$ Théorème des gendarmes}
+On considère trois suites : $(u_n)$, $(v_n)$ et $(w_n)$. On suppose que : (H1) À partir d'un certain rang, $v_n\leqslant u_n\leqslant w_n$, (H2) Les deux suites encadrantes $(v_n)$ et $(w_n)$ convergent vers une \emph{même limite} $l\in\R$. Alors la suite $(u_n)$ converge vers $l$.
+\end{bloc}
+\begin{preuve}
+$\heartsuit$ Soit $\varepsilon>0$. Puisque $v_n\tend l$, il existe $N_2\in\N$ tel que $\forall n\geqslant N_2$, $|v_n-l|\leqslant\varepsilon$. De même, il existe $N_3\in\N$ tel que $\forall n\geqslant N_3$, $|w_n-l|\leqslant\varepsilon$. D'après la première hypothèse, il existe $N_1\in\N$ tel que $\forall n\geqslant N_1$, $v_n\leqslant u_n\leqslant w_n$. Posons $N=\max(N_1,N_2,N_3)$. Soit $n\geqslant N$. On a $u_n-l\leqslant w_n-l\leqslant\varepsilon$ et $l-u_n\leqslant l-v_n\leqslant\varepsilon$. Par conséquent, $|u_n-l|\leqslant\varepsilon$.
+\end{preuve}
+\textit{Remarque 10.7}\quad Contrairement au passage à la limite dans les inégalités, le théorème des gendarmes garantit l'\emph{existence} de la limite de $(u_n)$. Bien distinguer les deux théorèmes.
+\begin{bloc}{Théorème 10.17}{$\heartsuit$ Caractérisation séquentielle de la borne supérieure}
+On considère une partie $X$ non vide et majorée de $\R$. Elle possède une borne supérieure $\sup X$. Soit un réel $l\in\R$. Les deux propriétés suivantes sont équivalentes. 1. $l=\sup X$. 2. $l$ est un majorant de $X$ et il existe une suite $(x_n)$ d'éléments de $X$ qui converge vers $l$.
+\end{bloc}
+\begin{preuve}
+$\heartsuit$ La preuve illustre bien l'utilisation des deux théorèmes précédents.\\
+$\Rightarrow$ On sait que $\sup X$ est un majorant de la partie $X$. Nous allons utiliser pour la première fois une technique importante en analyse : la construction d'une suite à partir d'une propriété à quantificateurs de la forme $\forall\varepsilon>0$, $\exists x\dots$. Utilisons la caractérisation à $\varepsilon$ de la borne supérieure (théorème 9.9 page 338).
+\[\forall\varepsilon>0,\ \exists x\in X,\ \sup X-\varepsilon\leqslant x\leqslant\sup X\]
+Soit $n\in\N^\star$, en prenant $\varepsilon=1/n>0$ dans la propriété ci-dessus, il existe un réel $x_n\in X$ vérifiant $\sup X-1/n\leqslant x_n\leqslant\sup X$. On construit ainsi une suite de points $(x_n)$ de $X$ qui converge vers $\sup X$ d'après le théorème des gendarmes.\\
+$\Leftarrow$ Montrons que $l$ est le plus petit des majorants de la partie $X$. Soit $M$ un majorant de $X$, on a $\forall x\in X$, $x\leqslant M$ d'où $\forall n\in\N$, $x_n\leqslant M$. Mais puisque $x_n\tend l$, par passage à la limite dans les inégalités, on en déduit que $l\leqslant M$.
+\end{preuve}
+\textit{Multimédia : illustrer cette construction séquentielle}
+
+\subsubsection{Limites infinies}
+Nous allons étendre la notion de limite d'une suite à $\overline{\R}$.
+\begin{bloc}{Définition 10.8}{$\heartsuit$ Suite divergeant vers $+\infty$ ou $-\infty$}
+Soit $(u_n)$ une suite réelle. On dit que $(u_n)$ \emph{diverge (ou tend)} vers $+\infty$ si et seulement si
+\[\forall M\in\R,\quad\exists N\in\N:\quad\forall n\in\N,\quad n\geqslant N\Rightarrow u_n\geqslant M\]
+On note alors $u_n\tend+\infty$. On dit que $(u_n)$ \emph{diverge (ou tend)} vers $-\infty$ si et seulement si
+\[\forall m\in\R,\quad\exists N\in\N:\quad\forall n\in\N,\quad n\geqslant N\Rightarrow u_n\leqslant m\]
+On note alors $u_n\tend-\infty$.
+\end{bloc}
+\begin{bloc}{Plan 10.2 :}{Pour montrer que $u_n\tend+\infty$}
+On utilise le plan : 1. Soit $M\in\R$. 2. Posons $N=\dots$ 3. Vérifions : soit $n\geqslant N$, on a bien $u_n\geqslant M$
+\end{bloc}
+\textit{Remarque 10.8}\quad Attention, il existe des suites divergentes qui ne tendent pas vers $\pm\infty$, par exemple la suite de terme général $(-1)^n\dots$
+
+On étend les théorèmes généraux aux suites qui divergent vers l'infini. Par exemple :
+\begin{bloc}{Proposition 10.18}{}
+Soient $(u_n)$ et $(v_n)$ deux suites. On suppose que (H1) $u_n\tend l\in\R$, (H2) $v_n\tend+\infty$. Alors $u_n+v_n\tend+\infty$.
+\end{bloc}
+\begin{preuve}
+On veut minorer $u_n+v_n$ à partir d'un certain rang. Avec nos hypothèses, à partir d'un certain rang, $u_n\geqslant l-1$ et $v_n\geqslant M'$ (avec $M'$ aussi grand que l'on veut). Alors à partir d'un certain rang, $u_n+v_n\geqslant M'+l-1$. Il suffit de rédiger rigoureusement cette idée :
+
+Soit $M\in\R$. Posons $M'=M-l+1$. Puisque $v_n\to+\infty$, il existe $N_1\in\N$ tel que $\forall n\geqslant N_1$, $v_n\geqslant M'$. Puisque $u_n\tend l$ et que $k=l-1<l$, d'après le théorème 10.6, il existe $N_2\in\N$ tel que $\forall n\geqslant N_2$, $u_n\geqslant l-1$. Posons $N=\max(N_1,N_2)$. Soit $n\geqslant N$, $u_n+v_n\geqslant l-1+M'=M$.
+\end{preuve}
+Plus généralement, on dispose des théorèmes généraux suivants qui utilisent les opérations sur $\overline{\R}$ vues dans les tables 9.7 page 339.
+\begin{bloc}{Théorème 10.19}{Théorèmes généraux étendus à $\overline{\R}$}
+On considère deux suites $(u_n)$ et $(v_n)$. On suppose que : (H1) $u_n\to l\in\overline{\R}$, (H2) $v_n\to l'\in\overline{\R}$. Alors,
+\begin{itemize}
+\item $u_n+v_n\tend l+l'$ sauf si $(l+l')$ est une forme indéfinie.
+\item $u_nv_n\tend ll'$ sauf si $(ll')$ est une forme indéfinie.
+\item $u_n/v_n\tend l/l'$ sauf si $l/l'$ est une forme indéfinie.
+\end{itemize}
+\end{bloc}
+On utilise souvent la variante suivante du théorème des gendarmes :
+\begin{bloc}{Théorème 10.20}{$\heartsuit\heartsuit\heartsuit$ Théorème des gendarmes étendu à $\overline{\R}$}
+Soient deux suites $(u_n)$ et $(v_n)$. On suppose que (H1) À partir d'un certain rang, $v_n\leqslant u_n$, (H2) $v_n\tend+\infty$. Alors $u_n\tend+\infty$. De même, si (H1) À partir d'un certain rang, $u_n\leqslant v_n$, (H2) $v_n\tend-\infty$, alors $u_n\tend-\infty$.
+\end{bloc}
+\begin{preuve}
+Soit $M\in\N$. Puisque $v_n\tend+\infty$, il existe un rang $N_1\in\N$ tel que $\forall n\geqslant N_1$, $v_n\geqslant M$. D'après la première hypothèse, il existe un rang $N_2\in\N$ tel que $\forall n\geqslant N_2$, $v_n\leqslant u_n$. Posons $N=\max(N_1,N_2)$. Soit $n\geqslant N$, $u_n\geqslant v_n\geqslant M$.
+\end{preuve}
+
+\subsection{Suite extraite d'une suite}
+\begin{bloc}{Définition 10.9}{Suite extraite}
+On dit qu'un suite $(v_n)$ est \emph{une suite extraite} ou \emph{une sous suite} d'une suite $(u_n)$ s'il existe une application $\varphi:\N\to\N$ \emph{strictement croissante} telle que $\forall n\in\N,\ v_n=u_{\varphi(n)}$
+\end{bloc}
+\begin{bloc}{Lemme 10.21}{$\heartsuit$}
+Soit $\varphi:\N\to\N$ strictement croissante. Alors $\forall n\in\N,\ \varphi(n)\geqslant n$
+\end{bloc}
+\begin{preuve}
+Par récurrence : Si $n=0$ alors comme $\varphi$ est à valeurs dans $\N$, on a bien $\varphi(0)\geqslant0$. Soit $n\in\N$. On suppose que $\varphi(n)\geqslant n$. Montrons que $\varphi(n+1)\geqslant n+1$. Comme $\varphi$ est strictement croissante, on a nécessairement $\varphi(n+1)>\varphi(n)\geqslant n$. Par conséquent $\varphi(n+1)\geqslant n+1$. (Si pour deux entiers $x,y$, on a $x>y$ alors $x\geqslant y+1$). La propriété est alors prouvée par application du principe de récurrence.
+\end{preuve}
+\begin{bloc}{Proposition 10.22}{$\heartsuit\heartsuit\heartsuit$ Une suite extraite d'une suite convergente est convergente}
+Toute suite extraite d'une suite $(u_n)$ convergeant vers une limite $l$ est une suite convergeant vers $l$
+\end{bloc}
+\begin{preuve}
+Soit $\varphi:\N\to\N$ une application strictement croissante. On suppose que $u_n\tend l$. Montrons que $u_{\varphi(n)}\tend l$. Soit $\varepsilon>0$. Puisque $u_n\tend l$, il existe $N\in\N$ tel que $\forall n\geqslant N$, $|u_n-l|\leqslant\varepsilon$. Soit $n\geqslant N$. D'après le lemme précédent, $\varphi(n)\geqslant n\geqslant N$ et donc $|u_{\varphi(n)}-l|\leqslant\varepsilon$.
+\end{preuve}
+\begin{bloc}{Corollaire 10.23}{$\heartsuit$ Critère de divergence d'une suite}
+Soit $(u_n)$ une suite réelle. On suppose qu'il existe deux suites extraites $u_{\varphi(n)}$ et $u_{\psi(n)}$ telles que : (H1) $u_{\varphi(n)}\tend l_1\in\R$, (H2) $u_{\psi(n)}\tend l_2\in\R$, (H3) $l_1\neq l_2$. Alors la suite $(u_n)$ est divergente.
+\end{bloc}
+\begin{preuve}
+Par l'absurde, s'il existait $l\in\R$ tel que $u_n\tend l$, d'après le théorème précédent, on aurait $u_{\varphi(n)}\tend l$ et $u_{\psi(n)}\tend l$. Par unicité de la limite, on aurait alors $l_1=l=l_2$ ce qui est absurde.
+\end{preuve}
+\textit{Exemple 10.2}\quad La suite $(u_n)=((-1)^n)$ est divergente. En effet, la suite extraite $(u_{2n})$ converge vers 1 alors que la suite extraite $(u_{2n+1})$ converge vers $-1$.
+\begin{bloc}{Proposition 10.24}{Critère de convergence d'une suite}
+Soit $(u_n)$ une suite et $l\in\overline{\R}$. On suppose que : (H1) $u_{2n}\tend l$, (H2) $u_{2n+1}\tend l$, alors $u_n\tend l$.
+\end{bloc}
+\begin{preuve}
+Soit $\varepsilon>0$. Comme $u_{2n}\tend l$, il existe un rang $N_1\in\N$ tel que $\forall p\geqslant N_1$, $|u_{2p}-l|\leqslant\varepsilon$. Puisque $u_{2n+1}\tend l$, il existe un rang $N_2\in\N$ tel que $\forall p\geqslant N_2$, $|u_{2p+1}-l|\leqslant\varepsilon$. Posons $N=\max(2N_1,2N_2+1)$. Soit $n\geqslant N$. Il y a deux possibilités.
+\begin{itemize}
+\item Si $n$ est pair, $n=2p$ avec $2p\geqslant N\geqslant2N_1$ d'où $p\geqslant N_1$ et alors $|u_{2p}-l|\leqslant\varepsilon$.
+\item Si $n$ est impair, $n=2p+1$ avec $2p+1\geqslant N\geqslant2N_2+1$ d'où $p\geqslant N_2$ et alors $|u_{2p+1}-l|\leqslant\varepsilon$.
+\end{itemize}
+Dans les deux cas, on a vérifié que $|u_n-l|\leqslant\varepsilon$.
+\end{preuve}
+
+\subsection{Suites monotones}
+\subsubsection{Théorème de la limite monotone}
+\begin{bloc}{Théorème 10.25}{$\heartsuit\heartsuit\heartsuit$ Théorème de la limite monotone}
+Soit $(u_n)$ une suite \emph{croissante}. On a les deux possibilités suivantes.
+\begin{enumerate}
+\item Si la suite $(u_n)$ est majorée alors elle converge vers une limite finie $l\in\R$ donnée par $l=\sup\{u_n\mid n\in\N\}$.
+\item Si la suite $(u_n)$ n'est pas majorée alors elle diverge vers $+\infty$.
+\end{enumerate}
+\end{bloc}
+\begin{preuve}
+$\heartsuit\heartsuit\heartsuit$
+\begin{enumerate}
+\item Supposons que $(u_n)$ soit une suite croissante et majorée par un réel $M$. L'ensemble $\mathcal{A}=\{u_n\mid n\in\N\}$ est une partie non vide et majorée de $\R$. En appliquant la propriété de la borne supérieure 9.4, cet ensemble possède une borne supérieure $l\in\R$. Montrons que $u_n\tend l$. Soit $\varepsilon>0$. D'après la caractérisation de la borne supérieure, il existe $x\in\mathcal{A}$ tel que $l-\varepsilon\leqslant x\leqslant l$. Il existe $N\in\N$ tel que $x=u_N$ et on a $l-\varepsilon\leqslant u_N\leqslant l$. Soit $n\geqslant N$. Puisque la suite $(u_n)$ est croissante, $u_N\leqslant u_n$ et comme $l$ est un majorant de $\mathcal{A}$, $u_n\leqslant l$. D'où $l-\varepsilon\leqslant u_N\leqslant u_n\leqslant l$. Mais alors $-\varepsilon\leqslant u_n-l\leqslant0$ ce qui montre que $|u_n-l|\leqslant\varepsilon$.
+\item Supposons que $(u_n)$ est croissante mais non majorée. Soit $A\in\R$. Comme $(u_n)$ n'est pas majorée, il existe $N\in\N$ tel que $u_N\geqslant A$. Comme $(u_n)$ est croissante, on a $\forall n\geqslant N$, $u_n\geqslant u_N\geqslant A$. Par conséquent $u_n\tend+\infty$.
+\end{enumerate}
+\end{preuve}
+\textit{Remarque 10.9}
+\begin{itemize}
+\item Ce théorème dit que toute suite croissante possède une limite dans $\overline{\R}$.
+\item La première partie de ce théorème est souvent formulée sous la forme suivante qu'il faut impérativement retenir : \fbox{Toute suite réelle croissante et majorée est convergente.}
+\item Si une suite $(u_n)$ croissante converge vers $l$, on a $\forall n\in\N$, $u_n\leqslant l$.
+\item Si un suite $(u_n)$ décroissante converge vers $l$, on a $\forall n\in\N$, $l\leqslant u_n$.
+\end{itemize}
+\begin{bloc}{Corollaire 10.26}{}
+Soit $(u_n)$ une suite \emph{décroissante}. On a les deux possibilités suivantes. 1. Si $(u_n)$ est minorée alors $(u_n)$ converge vers une limite finie $l\in\R$ donnée par $l=\inf\{u_n\mid n\in\N\}$. 2. Si $(u_n)$ n'est pas minorée alors elle diverge vers $-\infty$.
+\end{bloc}
+\begin{preuve}
+Il suffit d'appliquer la propriété précédente à la suite $(-u_n)$.
+\end{preuve}
+\textit{Remarque 10.10}\quad Le théorème de la limite monotone permet de justifier l'\emph{existence} d'une limite sans la connaître explicitement. C'est un théorème d'existence abstrait très important en analyse.
+
+\subsubsection{Suites adjacentes}
+\begin{center}
+\begin{tikzpicture}[scale=.55]
+\draw[->] (0,0)--(20,0); \draw[->] (0,-.3)--(0,3.5);
+\foreach \n in {1,...,19} {\draw (\n,.1)--(\n,-.1) node[below]{\tiny\n}; \fill (\n,{2-.8/(1+.4*\n)}) circle(2pt); \node at (\n,{2+.8/(1+.4*\n)}) {\tiny$\times$};}
+\end{tikzpicture}\\
+\textsc{Figure} 10.2 -- Suites adjacentes
+\end{center}
+\begin{bloc}{Définition 10.10}{Suites adjacentes}
+Soient $(u_n)$ et $(v_n)$ deux suites réelles. On dit que $(u_n)$ et $(v_n)$ sont \emph{adjacentes} si et seulement si 1. $(u_n)$ est croissante ; 2. $(v_n)$ est décroissante ; 3. $v_n-u_n\tend0$
+\end{bloc}
+\begin{bloc}{Théorème 10.27}{Théorème de convergence des suites adjacentes}
+Soient $(u_n)$ et $(v_n)$ deux suites réelles. On suppose que (H1) les suites $(u_n)$ et $(v_n)$ sont adjacentes. Alors ces deux suites sont convergentes et convergent vers la même limite $l\in\R$. De plus,
+\[\boxed{\forall n\in\N,\quad u_n\leqslant l\leqslant v_n}\]
+\end{bloc}
+\begin{preuve}
+\begin{enumerate}
+\item Remarquons tout d'abord que pour tout $n\in\N$, $u_n\leqslant v_n$. En effet, si ce n'était pas le cas, il existerait $N\in\N$ tel que $u_N-v_N>0$. Mais alors, comme $(u_n)$ est croissante et $(v_n)$ est décroissante, il vient pour tout $n\geqslant N$, $u_n-v_n\geqslant u_N-v_N>0$ ce qui est en contradiction avec le fait que $u_n-v_n\tend0$. On en déduit en particulier que pour tout $n\in\N$, $u_n\leqslant v_n\leqslant v_0$ car $(v_n)$ est décroissante et $v_n\geqslant u_n\geqslant u_0$ car $(u_n)$ est croissante.
+\item $(u_n)$ est croissante et majorée par $v_0$. En vertu du théorème de la limite monotone 10.25, $(u_n)$ converge vers une limite $l_1\in\R$ et : $\forall n\in\N$, $u_n\leqslant l_1$.
+\item $(v_n)$ est décroissante et minorée par $u_0$. En appliquant à nouveau le théorème de la limite monotone 10.25, $(v_n)$ converge donc vers une limite $l_2\in\R$ et : $\forall n\in\N$, $v_n\geqslant l_2$.
+\item Enfin : $0=\lim\limits_{n\to+\infty}(v_n-u_n)=\lim\limits_{n\to+\infty}v_n-\lim\limits_{n\to+\infty}u_n=l_2-l_1$. Par conséquent $l_1=l_2$.
+\end{enumerate}
+Les deux suites convergent donc vers une même limite $l=l_1=l_2$.
+\end{preuve}
+
+\subsubsection{Approximation décimale des réels}
+Dans tout ce paragraphe $x$ est un nombre réel. Pour tout $n\in\N$, on pose \fbox{$p_n=E(10^nx)$}. Par définition de la partie entière d'un réel, on a $p_n\leqslant10^nx<p_n+1$. Cette inégalité est équivalente à $\dfrac{E(10^nx)}{10^n}\leqslant x<\dfrac{E(10^nx)+1}{10^n}$. Posons, pour tout $n\in\N$,
+\[a_n=\frac{E(10^nx)}{10^n}\quad\text{et}\quad b_n=\frac{E(10^nx)+1}{10^n}\]
+\textit{Remarque 10.11}
+\begin{itemize}
+\item $\forall n\in\N$, $b_n-a_n=10^{-n}$.
+\item Pour tout $n\in\N$, $a_n$ et $b_n$ sont des rationnels : $a_n,b_n\in\mathbb{Q}$.
+\end{itemize}
+\begin{bloc}{Définition 10.11}{Valeur décimale approchée}
+Soit $n\in\N$. Les rationnels $a_n$ et $b_n$ sont appelés respectivement \emph{valeurs décimales approchées} de $x$ à $10^{-n}$ près respectivement \emph{par défaut} et \emph{par excès}.
+\end{bloc}
+\textit{Exemple 10.3}
+\begin{center}
+\begin{tabular}{ccccc}
+$n$ & & $a_n$ & $b_n$ & erreur$=10^{-n}$\\
+1 & $1<\sqrt2<2$ & 1 & 2 & 1\\
+2 & $1.4<\sqrt2<1.5$ & 1.4 & 1.5 & 0.1\\
+3 & $1.41<\sqrt2<1.42$ & 1.41 & 1.42 & 0.01\\
+4 & $1.414<\sqrt2<1.415$ & 1.414 & 1.415 & 0.001
+\end{tabular}
+\end{center}
+\begin{bloc}{Théorème 10.28}{}
+Les suites $(a_n)$ et $(b_n)$ sont adjacentes et leur limite commune est $x$.
+\end{bloc}
+\begin{preuve}
+Soit $n\in\N$. Rappelons que $p_n\leqslant10^nx<p_n+1$ où $p_n=E(10^nx)$. En multipliant par 10 chaque membre de cette inégalité, on obtient
+\[10p_n\leqslant10^{n+1}x<10(p_n+1).\]
+Or $p_{n+1}$ est le plus grand entier inférieur à $10^{n+1}x$ et $1+p_{n+1}$ est le plus petit entier supérieur à $10^{n+1}x$. Par conséquent, on a
+\begin{itemize}
+\item $10p_n\leqslant p_{n+1}$ ce qui donne $\dfrac{p_n}{10^n}\leqslant\dfrac{p_{n+1}}{10^{n+1}}$ et donc $a_n\leqslant a_{n+1}$. La suite $(a_n)$ est croissante.
+\item $1+p_{n+1}\leqslant10(p_n+1)$ ce qui s'écrit aussi : $\dfrac{1+p_{n+1}}{10^{n+1}}\leqslant\dfrac{p_n+1}{10^n}$. La suite $(b_n)$ est décroissante.
+\end{itemize}
+Comme $b_n-a_n=10^{-n}$, on a bien $b_n-a_n\tend0$ et on a prouvé que les deux suites $(a_n)$ et $(b_n)$ sont adjacentes. Elles sont donc convergentes et convergent vers une même limite $l\in\R$. Comme $\forall n\in\N$, $p_n\leqslant10^nx<p_n+1$, on a nécessairement $l=x$ par passage à la limite dans les inégalités
+\end{preuve}
+
+\subsubsection{Segments emboîtés et théorème de Bolzano-Weierstrass}
+\begin{bloc}{Corollaire 10.29}{Théorème des segments emboîtés}
+Soit $(I_n)_{n\in\N}$ une suite de segments, $I_n=[a_n,b_n]$ tels que (H1) Ils sont emboîtés : $\forall n\in\N$, $I_{n+1}\subset I_n$ ; (H2) Leur diamètre tend vers 0 : $(b_n-a_n)\tend0$. Alors il existe un réel $l\in\R$ tel que $\bigcap_{n\in\N}I_n=\{l\}$.
+\end{bloc}
+\begin{preuve}
+Soit $n\in\N$. Puisque $[a_{n+1},b_{n+1}]\subset[a_n,b_n]$, on a $a_n\leqslant a_{n+1}$ et $b_{n+1}\leqslant b_n$ ce qui montre que la suite $(a_n)$ est croissante et la suite $(b_n)$ décroissante. La deuxième hypothèse montre que ces suites sont adjacentes. Elles convergent donc vers la même limite $l\in\R$. Montrons par double inclusion que $\bigcap_{n\in\N}I_n=\{l\}$.\\
+$\supset$ Montrons que $l$ appartient à l'intersection des intervalles $I_n$. Puisque les suites $(a_n)$ et $(b_n)$ sont adjacentes et convergent vers $l$, on sait que $\forall n\in\N$, $a_n\leqslant l\leqslant b_n$ et donc $\forall n\in\N$, $l\in I_n$ ce qui montre que $l\in\bigcap_{n\in\N}I_n$.\\
+$\subset$ Soit $x\in\bigcap_{n\in\N}I_n$. Montrons que $x=l$. Par définition de l'intersection d'une famille (voir l'appendice 1.12), $\forall n\in\N$, $x\in I_n$ d'où $\forall n\in\N$, $a_n\leqslant x\leqslant b_n$. Par passage à la limite dans les inégalités, on en tire que $l\leqslant x\leqslant l$ d'où $l=x$.
+\end{preuve}
+\begin{bloc}{Bio 8}{Né le 31 octobre 1815 à Ostenfelde (Westphalie), mort le 19 février 1897 à Berlin}
+Mathématicien Allemand. Karl Weierstrass est considéré comme le père de l'analyse moderne. Après des études secondaires brillantes, son père le force à étudier le droit à l'université de Bonn. Il ne fréquente guère les amphitéatres et préfère s'adonner à l'escrime, aux mathématiques et à la boisson... Tant et si bien qu'au bout de 4 ans il n'a toujours aucun diplôme. Son père consent à lui financer deux années supplémentaires afin qu'il décroche un poste d'enseignant dans le secondaire. Il rencontre alors Guddermann qui va le former aux mathématiques. Ce n'est qu'à 40 ans et alors qu'il enseigne dans le secondaire depuis une quinzaine d'année qu'il publie un article dans le fameux journal de Crelle sur les travaux qu'il a mené de façon isolée depuis plusieurs années. Il accède aussitôt à la célébrité et obtient rapidemment un titre de docteur et une chaire à l'université de Berlin. Il s'est intéressé, entre autres aux fonctions analytiques et aux fonctions elliptiques. C'est à lui qu'on doit le formalisme actuel en analyse.
+\end{bloc}
+\begin{bloc}{Théorème 10.30}{$\heartsuit\heartsuit\heartsuit$ Théorème de Bolzano-Weierstrass}
+De toute suite réelle bornée, on peut extraire une suite convergente.
+\end{bloc}
+\begin{preuve}
+Vous pouvez la sauter en première lecture. Nous allons uniquement donner une idée de la construction en ne rédigeant pas les récurrences complètes. Considérons une suite $(u_n)$ bornée. Il existe $a_0,b_0\in\R$ tels que $\forall n\in\N$, $a_0\leqslant u_n\leqslant b_0$. Nous allons utiliser un procédé standard d'analyse, la dichotomie pour construire une suite extraite de $(u_n)$ qui va converger.
+\begin{itemize}
+\item Posons $c_0=(a_0+b_0)/2$ et $G_0=\{n\in\N\mid u_n\in[a_0,c_0]\}$, $D_0=\{n\in\N\mid u_n\in[c_0,b_0]\}$. Puisque $G_0\cup D_0=\N$, l'un de ces deux ensembles est infini.
+\item Si $G_0$ est infini, puisque $G_0$ est une partie non vide de $\N$, elle possède un plus petit élément $n_0$ (c'est un axiome des entiers que nous verrons prochainement). Posons $a_1=a_0$, $b_1=c_0$, $c_1=(a_1+b_1)/2$, $G_1=\{n>n_0\mid u_n\in[a_1,c_1]\}$, $D_1=\{n>n_0\mid u_n\in[c_1,b_1]\}$.
+\item Si $G_0$ est fini, alors $D_0$ est infini et possède un plus petit élément $n_0$. On pose alors $a_1=c_0$, $b_1=b_0$, $G_1=\{n>n_0\mid u_n\in[a_1,c_1]\}$, $D_1=\{n>n_0\mid u_n\in[c_1,b_1]\}$.
+\end{itemize}
+Dans les deux cas, $G_1\cup D_1$ est un ensemble infini. On construit par récurrence une suite d'entiers $(n_k)_{k\in\N}$ et deux suites réelles $(a_n)$, $(b_n)$ vérifiant : $n_0<n_1<\dots<n_k<\dots$, $a_0\leqslant a_1\leqslant\dots\leqslant a_k\leqslant\dots\leqslant b_k\leqslant\dots\leqslant b_1\leqslant b_0$ et $a_k\leqslant u_{n_k}\leqslant b_k$. Puisque $(b_k-a_k)=(b_0-a_0)/2^k$, on vérifie facilement que ce sont deux suites adjacentes. Elles convergent donc vers la même limite $l\in\R$. On définit alors l'application
+\[\varphi:\left\{\begin{array}{ccc}\N&\longrightarrow&\N\\k&\longmapsto&n_k\end{array}\right.\]
+qui est strictement croissante. Puisque $a_k\leqslant u_{n_k}\leqslant b_k$, d'après le théorème des gendarmes, la suite extraite $u_{\varphi(k)}$ converge vers $l$.
+\end{preuve}
+\textit{Multimédia : Animation qui explique cette construction.}
+
+\subsection{Suites arithmétiques et géométriques}
+\begin{bloc}{Définition 10.12}{Suite arithmétique}
+On appelle \emph{suite arithmétique de raison $r\in\R$ et de premier terme $b\in\R$} la suite donnée par la relation de récurrence
+\[\left\{\begin{array}{l}u_0=b\\\forall n,\quad u_{n+1}=u_n+r\end{array}\right.\]
+\end{bloc}
+\begin{bloc}{Proposition 10.31}{}
+Soit $(u_n)$ la suite arithmétique de raison $r\in\R$ et de premier terme $b\in\R$. On a : $\forall n\in\N,\ u_n=b+nr$
+\end{bloc}
+\begin{preuve}
+Récurrence immédiate.
+\end{preuve}
+\textit{Remarque 10.12}\quad Si $(u_n)$ est une suite arithmétique de raison $r\in\R$ alors
+\[u_n\tend\left\{\begin{array}{l}+\infty\text{ si }r>0\\u_0\text{ si }r=0\\-\infty\text{ si }r<0\end{array}\right.\]
+\begin{bloc}{Définition 10.13}{Suite géométrique}
+On appelle \emph{suite géométrique de raison $k\in\R$ et de premier terme $b\in\R$} la suite donnée par la relation de récurrence
+\[\left\{\begin{array}{l}u_0=b\\\forall n\in\N,\ u_{n+1}=k.u_n\end{array}\right.\]
+\end{bloc}
+\begin{bloc}{Proposition 10.32}{Expression d'une suite géométrique}
+Soit $(u_n)$ une suite géométrique de raison $k\in\R$ et de premier terme $b\in\R$. On a $\forall n\in\N$, $u_n=b\times k^n$.
+\end{bloc}
+\begin{preuve}
+Récurrence immédiate.
+\end{preuve}
+\begin{bloc}{Théorème 10.33}{$\heartsuit\heartsuit\heartsuit\heartsuit$ Convergence d'une suite géométrique}
+Considérons la suite géométrique $(k^n)$ de raison $k\in\R$ et de premier terme 1.
+\begin{itemize}
+\item Si $k>1$, la suite $(k^n)$ diverge vers $+\infty$.
+\item Si $k=1$, la suite $(k^n)$ est constante et tend vers 1.
+\item Si $|k|<1$, la suite $(k^n)$ converge vers 0.
+\item Si $k\leqslant-1$, la suite $(k^n)$ diverge.
+\end{itemize}
+En résumé la suite géométrique $(k^n)$ converge si et seulement si $|k|<1$ ou bien $k=1$.
+\begin{center}
+\begin{tikzpicture}
+\draw[->] (-2,0)--(2,0) node[below]{$k$}; \draw[very thick] (-.5,0)--(.5,0); \fill (.5,0) circle(2pt);
+\node[below] at (-.5,0){$-1$}; \node[below] at (.5,0){1}; \node[above,red] at (-1.2,0){DV}; \node[above,blue] at (0,0){CV}; \node[above,red] at (1.2,0){DV};
+\end{tikzpicture}
+\end{center}
+\end{bloc}
+\begin{preuve}
+\begin{itemize}
+\item Supposons $k>1$. Nous allons utiliser l'inégalité suivante, dite de Bernouilli et qui se prouve aisément par récurrence $\forall x\geqslant0$, $\forall n\in\N$, $(1+x)^n\geqslant1+nx$. Comme $k>1$, on a $k-1>0$ et donc, pour tout $n\in\N$, $k^n=(1+(k-1))^n\geqslant1+n(k-1)$. Comme $k-1>0$, $n(k-1)\tend+\infty$. Par le théorème des gendarmes, on en déduit que $k^n\tend+\infty$.
+\item Si $k=1$, trivialement $k^n\tend1$.
+\item Si $|k|<1$, alors en supposant que $k$ est non nul et en posant $b=1/|k|$, on a $b>1$. D'après le point précédent, on peut affirmer que $b^n\tend+\infty$ et alors la suite $|k|^n\tend0$ et donc $k^n\tend0$. Si $a=0$, le résultat est évident.
+\item Si $k\leqslant-1$, on peut extraire deux sous-suites de la suite $(k^n)$, les suites $(k^{2n})$ et $(k^{2n+1})$. Si $k<-1$, la première sous-suite diverge vers $+\infty$ et la seconde diverge vers $-\infty$ et si $k=-1$, la première sous-suite converge vers 1 et la seconde converge vers $-1$. Dans les deux cas, appliquant le théorème 10.23, on peut affirmer que $(k^n)$ est divergente.
+\end{itemize}
+\end{preuve}
+\begin{bloc}{Définition 10.14}{Série géométrique}
+Soit $k\in\R$. On définit la \emph{progression géométrique} (ou \emph{série géométrique}) de raison $k$ comme étant la suite de terme général
+\[S_n=1+k+k^2+\dots+k^n=\sum_{i=0}^nk^i\]
+\end{bloc}
+\begin{bloc}{Théorème 10.34}{$\heartsuit\heartsuit\heartsuit\heartsuit$ Convergence d'une série géométrique}
+On sait calculer une somme géométrique :
+\[\boxed{S_n=1+k+k^2+\dots+k^n=\left\{\begin{array}{ll}\dfrac{1-k^{n+1}}{1-k}&\text{si }k\neq1\\n+1&\text{si }k=1\end{array}\right.}\]
+Si $|k|<1$, la suite $(S_n)$ converge vers le réel $\dfrac1{1-k}$ et si $|k|\geqslant1$, la suite $(S_n)$ diverge.
+\end{bloc}
+\begin{preuve}
+Si $|k|<1$, puisque $k^n\tend0$, $S_n=\dfrac{1-k^{n+1}}{1-k}\tend\dfrac1{1-k}$. Si $k=1$, $S_n=n+1\tend+\infty$ et donc $(S_n)$ diverge. Pour $|k|\geqslant1$ et $k\neq1$, puisque $(1-k)S_n=1-k^{n+1}$, on tire $k^n=(1-(1-k)S_n)/k$. Si la suite $(S_n)$ convergeait vers $l$, d'après les théorèmes généraux, la suite $(k^n)$ convergerait vers $(1-(1-k)l)/k$ ce qui est faux d'après le théorème précédent.
+\end{preuve}
+\textit{Remarque 10.13}\quad Le dessin suivant permet de visualiser la limite de la somme géométrique dans le cas où $0<k<1$. On place les uns après les autres des cubes de côté $k^i$. \textit{Multimédia : Faire varier k et la valeur de la somme}
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\foreach \x/\s in {0/1,1/.7,1.7/.49,2.19/.34,2.53/.24,2.77/.17} \filldraw[fill=yellow] (\x,0) rectangle +(\s,\s);
+\draw[->] (0,0)--(4,0); \draw[red] (0,1)--(3.33,0) node[midway,above right]{$y=1-(1-k)x$};
+\node at (.5,.4){1}; \node at (1.35,.35){$k$}; \node at (1.95,.25){$k^2$}; \node[below] at (3.33,0){$1/(1-k)$};
+\end{tikzpicture}
+\end{center}
+\textit{Remarque 10.14}\quad Les suites et séries géométriques sont très utilisées en analyse. On essaie souvent de majorer des suites par des suites géométriques dont on connaît bien le comportement.
+
+\textit{Remarque 10.15}\quad On appelle \emph{suite arithmético-géométrique} une suite vérifiant une relation de récurrence de la forme $u_{n+1}=ku_n+r$. Lorsque $k=1$, on a une suite arithmétique et lorsque $r=0$, on a une suite géométrique de raison $k$. Dans le cas général, la méthode la plus rapide pour exprimer $u_n$ en fonction de $n$ et $u_0$ consiste à déterminer une suite constante $(\alpha)$ vérifiant la relation de récurrence : $\alpha=k\alpha+r$. La suite $(v_n)=(u_n-\alpha)$ vérifie $v_{n+1}=kv_n$ (suite géométrique) et donc $v_n=k^nv_0$. On en déduit que $u_n=\alpha+(u_0-\alpha)k^n$ où $\alpha=r/(1-k)$.
+
+\subsection{Relations de comparaison}
+\subsubsection{Introduction}
+Bien que deux suites puissent avoir la même limite, elles peuvent avoir des comportement très différents en l'infini. On s'en convaincra en observant les graphes des suites $(n)$, $(2^n)$ et $(n!/10)$. Une idée simple pour comparer le comportement asymptotique de deux suites $(u_n)$ et $(v_n)$ est d'étudier la nature de la suite quotient $(u_n/v_n)$. Cette idée est à la base des notions de \emph{domination}, \emph{prépondérance} et \emph{équivalence} que nous allons développer maintenant. Ainsi, on dira que $(v_n)$ est prépondérante devant $(u_n)$ si $u_n/v_n\tend0$. On dira aussi que $(u_n)$ et $(v_n)$ sont équivalentes si $u_n/v_n\tend1$. On verra que cette façon de comparer le comportement asymptotique des suites aura des conséquences utiles sur les méthodes de calcul de limites.
+\begin{center}
+\textsc{Figure} 10.3 -- $\times$ $(100n)$ - $\square$ $(2^n)$ - $\bullet$ $(n!/10)$ (graphique à insérer depuis le livre)
+\end{center}
+\subsubsection{Suite dominée par une autre}
+\begin{bloc}{Définition 10.15}{Suite dominée par une autre}
+Soient $(u_n)$ et $(v_n)$ deux suites. On dit que $(u_n)$ est \emph{dominée} par $(v_n)$ si et seulement si il existe une suite $(B_n)$ et un rang $N\in\N$ tels que : 1. $(B_n)$ est une suite bornée. 2. $\forall n\geqslant N$, $u_n=B_nv_n$. On note alors : $u_n=\underset{n\to+\infty}{O}(v_n)$
+\end{bloc}
+\begin{bloc}{Proposition 10.35}{Transitivité de la relation $O$}
+Le relation $O$ est transitive, ce qui signifie que si $(u_n)$, $(v_n)$ et $(w_n)$ sont trois suites, alors :
+\[\left[u_n=\underset{n\to+\infty}{O}(v_n)\ \text{et}\ v_n=\underset{n\to+\infty}{O}(w_n)\right]\implies u_n=\underset{n\to+\infty}{O}(w_n)\]
+\end{bloc}
+\begin{preuve}
+Comme $u_n=O(v_n)$ et $v_n=O(w_n)$, il existe des suites bornées $(B'_n)$ et $(B''_n)$ telles que à partir d'un certain rang $N'$ et d'un certain autre $N''$, on a : $\forall n\geqslant N'$, $u_n=B'_nv_n$ et $\forall n\geqslant N''$, $v_n=B''_nw_n$. Posons $N=\max\{N',N''\}$ et pour tout $n\geqslant N$, posons $B_n=B'_n.B''_n$. La suite $(B_n)_{n\geqslant N}$ est bornée et :
+\[\forall n\geqslant N,\quad u_n=B'_nv_n=B'_nB''_nw_n=B_nw_n.\]
+Par conséquent, $u_n=O(w_n)$.
+\end{preuve}
+\begin{bloc}{Théorème 10.36}{Une suite est dominée par une autre si et seulement si le quotient de la première par deuxième est borné}
+Soit $(u_n)$ et $(v_n)$ deux suites. Si à partir d'un certain rang $(v_n)$ ne s'annule pas alors :
+\[\boxed{u_n=\underset{n\to+\infty}{O}(v_n)\iff\left(\frac{u_n}{v_n}\right)\text{ est bornée}}\]
+\end{bloc}
+\begin{preuve}
+Supposons que $(v_n)$ ne s'annule pas à partir du rang $N\in\N$. La suite $(u_n/v_n)_{n\geqslant N}$ est donc bien définie. On peut supposer que $(v_n)$ ne s'annule jamais (et donc que $N=0$). Dire que : $u_n=O(v_n)$ revient à dire qu'il existe un rang $N\in\N$ et une suite bornée $(B_n)$ tels que : $\forall n\geqslant N$, $u_n=B_nv_n$, ce qui est équivalent à dire que : $\forall n\geqslant N$, $u_n/v_n=B_n$ et donc que $(u_n/v_n)$ est bornée.
+\end{preuve}
+\subsubsection{Suite négligeable devant une autre}
+\begin{bloc}{Définition 10.16}{Suite négligeable devant une autre}
+Soient $(u_n)$ et $(v_n)$ deux suites réelles. On dit que $(u_n)$ est \emph{négligeable} devant $(v_n)$ si et seulement si il existe une suite $(\varepsilon_n)$ et un rang $N$ tels que 1. $\varepsilon_n\tend0$ ; 2. $\forall n\geqslant N$, $u_n=\varepsilon_nv_n$. On note alors : $u_n=\underset{n\to+\infty}{o}(v_n)$.
+\end{bloc}
+\textit{Remarque 10.16}\quad Écrire que $u_n=o(1)$ revient à dire que $u_n\tend0$.
+\begin{bloc}{Proposition 10.37}{Transitivité de la relation $o$}
+La relation $o$ est transitive, ce qui signifie que si $(u_n)$, $(v_n)$ et $(w_n)$ sont trois suites réelles, alors :
+\[\left[u_n=o(v_n)\ \text{et}\ v_n=o(w_n)\right]\implies u_n=o(w_n)\]
+\end{bloc}
+\begin{preuve}
+Identique à la démonstration de la transitivité de $O$.
+\end{preuve}
+\begin{bloc}{Théorème 10.38}{Une suite est négligeable devant une autre si et seulement si le quotient de la première par la deuxième tend vers 0.}
+Soit $(u_n)$ et $(v_n)$ deux suites réelles. Si à partir d'un certain rang $(v_n)$ ne s'annule pas alors :
+\[\boxed{u_n=\underset{n\to+\infty}{o}(v_n)\iff\frac{u_n}{v_n}\tend0}\]
+\end{bloc}
+\begin{preuve}
+Identique à la démonstration du théorème 10.36.
+\end{preuve}
+\textit{Remarque 10.17}\quad Vous rencontrerez deux façons d'utiliser la notation $o$.
+\begin{itemize}
+\item La première est celle de la définition. Par exemple, on peut écrire $\ln n=o(n)$, ce qui signifie que $\ln n/n\tend0$.
+\item Mais vous rencontrerez aussi des écritures comme :
+\[\frac1{n-1}=\frac1n+\frac1{n^2}+\frac1{n^3}+\underset{n\to+\infty}{o}\left(\frac1{n^3}\right)\]
+qui signifie que $1/(n-1)-\left(1/n+1/n^2+1/n^3\right)$ est négligeable devant $1/n^3$ quand $n\to+\infty$. Autrement dit : $1/n+1/n^2+1/n^3$ est une approximation de $1/(n-1)$ quand $n\to+\infty$ et l'erreur commise est un $o(1/n^3)$ c'est-à-dire est négligeable devant $1/n^3$ quand $n\to+\infty$.
+\end{itemize}
+\subsubsection{Suites équivalentes}
+\begin{bloc}{Définition 10.17}{Suite équivalentes}
+Soient $(u_n)$ et $(v_n)$ deux suites réelles. On dit que $(u_n)$ est \emph{équivalente} à $(v_n)$ si et seulement si :
+\[u_n-v_n=\underset{n\to+\infty}{o}(v_n)\]
+\end{bloc}
+\begin{bloc}{Proposition 10.39}{}
+\emph{La relation « est équivalente à » est une relation d'équivalence sur l'ensemble des suites.} Soient $(u_n)$, $(v_n)$ et $(w_n)$ trois suites réelles. On a :
+\begin{itemize}
+\item $\sim$ est réflexive : $u_n\sim u_n$.
+\item $\sim$ est symétrique : $u_n\sim v_n\iff v_n\sim u_n$.
+\item $\sim$ est transitive : $u_n\sim v_n$ et $v_n\sim w_n\implies u_n\sim w_n$.
+\end{itemize}
+\end{bloc}
+\begin{preuve}
+Montrons que si $u_n\sim v_n$, alors $v_n\sim u_n$. Puisque $u_n\sim v_n$, à partir d'un certain rang $N$, $u_n-v_n=v_n\varepsilon_n$ où $\varepsilon_n\tend0$. On en tire $u_n=(1+\varepsilon_n)v_n$. Puisque $\varepsilon_n\tend0$, à partir d'un rang $N_2\geqslant N$, $1-\varepsilon_n\neq0$. Alors pour $n\geqslant N_2$, $v_n-u_n=-\varepsilon_n/(1-\varepsilon_n)v_n$. Définissons la suite $(e_n)$ par $e_n=-\varepsilon_n/(1+\varepsilon_n)$. On a $e_n\tend0$ ce qui montre que $v_n-u_n=o(u_n)$ d'où $v_n\sim u_n$. Les autres preuves sont laissées en exercice.
+\end{preuve}
+\begin{bloc}{Théorème 10.40}{Une suite est équivalente à une autre si et seulement si le quotient de la première par la deuxième tend vers 1.}
+Soient $(u_n)$ et $(v_n)$ deux suites réelles. Si $(v_n)$ ne s'annule pas à partir d'un certain rang, alors
+\[\boxed{u_n\sim v_n\iff\frac{u_n}{v_n}\tend1}\]
+\end{bloc}
+\begin{bloc}{Plan 10.3 :}{Pour montrer que $u_n\sim v_n$}
+on peut au choix, montrer que
+\begin{enumerate}
+\item $\dfrac{u_n}{v_n}\tend1$
+\item À partir d'un certain rang, $u_n=(1+\varepsilon_n)v_n$ avec $\varepsilon_n\tend0$.
+\item À partir d'un certain rang, $u_n=v_n+\varepsilon_n$ avec $\varepsilon_n=o(v_n)$.
+\end{enumerate}
+\end{bloc}
+\begin{bloc}{Théorème 10.41}{Équivalents et limites}
+Soit $(u_n)$ et $(v_n)$ deux suites réelles. Alors :
+\begin{itemize}
+\item Si $u_n\sim v_n$ et si $v_n\tend l\in\overline{\R}$ alors $u_n\tend l$.
+\item Si $u_n\tend l\in\R$ avec \fbox{$l\neq0$}, alors \fbox{$u_n\sim l$}.
+\end{itemize}
+\end{bloc}
+\begin{preuve}
+\textit{[début masqué sur la capture : il existe une suite]} $(\varepsilon_n)$ telle que, à partir d'un certain rang : $u_n=(1+\varepsilon_n)v_n$ et $\varepsilon_n\tend0$. Comme \textit{[passage masqué]} limites : $u_n\tend l$. \textit{[passage masqué]} dire que : $\dfrac{u_n}{l}\tend1$ et donc $u_n\sim l$. \textit{[passage masqué]} revient à dire qu'à partir d'un certain rang, les termes de la suite $(u_n)$ sont tous nuls.
+\end{preuve}
+\end{document}
